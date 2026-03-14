@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .btn-magnetic {
+    @apply relative overflow-hidden rounded-[2rem] bg-ghost text-deep-vacuum font-semibold transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] hover:scale-[1.03] inline-flex items-center justify-center;
+  }
+
+  .btn-magnetic span.label {
+    @apply relative z-10 transition-colors duration-300;
+  }
+
+  .btn-magnetic::before {
+    content: '';
+    @apply absolute top-0 left-0 w-full h-full bg-plasma rounded-[2rem] translate-y-full transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] z-0;
+  }
+
+  .btn-magnetic:hover::before {
+    @apply translate-y-0;
+  }
+
+  .btn-magnetic:hover span.label {
+    @apply text-ghost;
+  }
+}
