@@ -13,9 +13,9 @@ export default function Footer() {
         <p className="text-xl md:text-2xl font-serif italic text-ghost/60 mb-12">
           Delega la fricción. Escala el valor.
         </p>
-        <button className="btn-magnetic px-12 py-6 text-xl">
+        <a href="#contacto" className="btn-magnetic px-12 py-6 text-xl">
           <span className="label">Agendar Reunión</span>
-        </button>
+        </a>
       </div>
 
       <div className="w-full max-w-7xl mx-auto border-t border-ghost/10 pt-12 flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">

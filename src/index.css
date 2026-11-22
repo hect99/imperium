@@ -24,3 +24,9 @@
     @apply text-ghost;
   }
 }
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

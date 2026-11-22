@@ -62,9 +62,9 @@ export default function Hero() {
         </div>
 
         <div className="hero-btn">
-          <button className="btn-magnetic px-10 py-5 text-lg">
+          <a href="#contacto" className="btn-magnetic px-10 py-5 text-lg">
             <span className="label">Agendar una reunión</span>
-          </button>
+          </a>
         </div>
       </div>
     </section>

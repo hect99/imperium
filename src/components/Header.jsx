@@ -4,6 +4,7 @@ import { Sparkles, Menu, X } from 'lucide-react';
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const closeMenu = () => setMobileMenuOpen(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -14,7 +15,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 flex justify-center w-full ${scrolled ? 'pt-4' : 'pt-8'}`}>
+    <header className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 flex flex-col items-center w-full ${scrolled ? 'pt-4' : 'pt-8'}`}>
       <div className={`w-full max-w-7xl mx-auto px-6 transition-all duration-500 ease-out flex items-center justify-between ${
           scrolled 
           ? 'bg-deep-vacuum/70 backdrop-blur-xl border border-ghost/10 py-3 rounded-[3rem] shadow-2xl shadow-plasma/5' 
@@ -38,18 +39,33 @@ export default function Header() {
         </nav>
 
         <div className="hidden md:block">
-          <button className="btn-magnetic px-6 py-2.5 text-sm">
+          <a href="#contacto" className="btn-magnetic px-6 py-2.5 text-sm">
             <span className="label">Agendar Reunión</span>
-          </button>
+          </a>
         </div>
 
         <button 
           className="md:hidden text-ghost/70 hover:text-ghost transition-colors p-2"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+          aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
+
+      {mobileMenuOpen && (
+        <div className="md:hidden w-full px-6 mt-3">
+          <nav className="flex flex-col gap-5 bg-deep-vacuum/95 backdrop-blur-xl border border-ghost/10 rounded-[2rem] p-6 font-mono text-sm tracking-wide shadow-2xl">
+            <a href="#features" onClick={closeMenu} className="text-ghost/70 hover:text-plasma transition-colors duration-300">01. Enfoque</a>
+            <a href="#philosophy" onClick={closeMenu} className="text-ghost/70 hover:text-plasma transition-colors duration-300">02. Filosofía</a>
+            <a href="#protocol" onClick={closeMenu} className="text-ghost/70 hover:text-plasma transition-colors duration-300">03. Protocolo</a>
+            <a href="#contacto" onClick={closeMenu} className="btn-magnetic px-6 py-3 text-sm font-sans">
+              <span className="label">Agendar Reunión</span>
+            </a>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
